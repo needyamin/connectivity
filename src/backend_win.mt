@@ -87,7 +87,7 @@ public fn wifi_list() {
     if model.is_fail(res) {
         return res;
     }
-    return model.payload("windows", res, map("networks", parse_wifi_list(string(res.unwrap()["stdout"]))));
+    return model.cmd_payload("windows", res, map("networks", parse_wifi_list(string(res.unwrap()["stdout"]))));
 }
 
 /// Connect to a saved WLAN profile. Windows does not accept a one-off password

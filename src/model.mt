@@ -157,9 +157,17 @@ public fn cmd_payload(os: string, res, parsed: map) {
         return res;
     }
     let raw = res.unwrap();
-    let stderr = field(raw, "stderr", "").trim();
-    if ifield(raw, "code", -1) != 0 and len(stderr) > 0 {
-        return err(stderr);
+    let code = ifield(raw, "code", -1);
+    if code != 0 {
+        let stderr = field(raw, "stderr", "").trim();
+        if len(stderr) > 0 {
+            return err(stderr);
+        }
+        let stdout = field(raw, "stdout", "").trim();
+        if len(stdout) > 0 {
+            return err(stdout);
+        }
+        return err("Command exited with code " + string(code) + ".");
     }
     return payload(os, res, parsed);
 }

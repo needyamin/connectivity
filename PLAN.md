@@ -34,7 +34,7 @@ Mobile support is a **Phase 3 companion-app project**, not part of v0.1.0.
 | `os_name()`, `capabilities()`, `probe()` | yes | yes | yes | none |
 | `wifi_status()` | `netsh wlan show interfaces` | `nmcli … device wifi list` | `networksetup -getairportnetwork en0` | none |
 | `wifi_list()` | `netsh wlan show networks mode=bssid` | `nmcli … device wifi list` | `airport -s` → `system_profiler` fallback | none |
-| `wifi_connect(ssid, pass)` | `netsh wlan connect` | `nmcli device wifi connect` | `networksetup -setairportnetwork` | known power user |
+| `wifi_connect(ssid, pass)` | saved-profile only; one-off password returns an actionable error | `nmcli device wifi connect` | `networksetup -setairportnetwork` | known power user |
 | `wifi_disconnect(target)` | `netsh wlan disconnect` | `nmcli con down` | `networksetup -removeairportnetwork` | known power user |
 | `bt_status()`, `bt_list()` | `Get-PnpDevice` via PowerShell | `bluetoothctl` | `system_profiler SPBluetoothDataType` | none / BlueZ permission |
 | `bt_set_power(on)` | unsupported — returns actionable error | `bluetoothctl power` | `blueutil power` if installed | admin / root |
